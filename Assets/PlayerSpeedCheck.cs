@@ -10,7 +10,7 @@ public class PlayerSpeedCheck : MonoBehaviour
     private void FixedUpdate()
     {
         float f = new Vector3(playerRb.linearVelocity.x, 0f, playerRb.linearVelocity.z).magnitude;
-        f = Mathf.Round(f * 10.0f) * 0.1f;
+        f = Mathf.Round(f * 100.0f) * 0.01f;
         speedText.text = f.ToString();
     }
 }

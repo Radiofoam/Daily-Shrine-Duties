@@ -15,14 +15,16 @@ MonoBehaviour:
   walkSpeed: 7
   sprintSpeed: 15
   jumpForce: 12
+  jumpBufferWindow: 0.25
   rotationSpeed: 10
   dashForce: 10
-  dashDuration: 0.1
+  dashDuration: 0.2
   dashCD: 0.5
   dashCost: 1
-  dashSpeed: 15
+  dashSpeed: 10
   dashSpeedChangeFactor: 25
-  thrustForce: 25
+  thrustLevel: 1
+  thrustForce: 27
   baseMaxThrustDuration: 1
   thrustCooldown: 0.5
   groundDamp: 5

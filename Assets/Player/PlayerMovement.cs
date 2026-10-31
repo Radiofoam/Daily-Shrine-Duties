@@ -22,6 +22,8 @@ public class PlayerMovement : MonoBehaviour
     public bool isDashing = false;
     public bool isSprinting = false;
 
+    [Header("Jump Buffer")]
+    [SerializeField] private float jumpBufferTimer;
 
     [Header("Momentum Handle")]
     public bool keepMomentum;
@@ -61,6 +63,7 @@ public class PlayerMovement : MonoBehaviour
         camRight.y = 0;
 
         MoveCharacter();
+        JumpBuffer();
         StateHandler();
 
         GroundCheck();
@@ -74,15 +77,29 @@ public class PlayerMovement : MonoBehaviour
     {
         if (context.performed)
         {
-            if (grounded)
-            {
-                JumpCharacter();
-            }
+            if (grounded) JumpCharacter();
+            else jumpBufferTimer = stats.jumpBufferWindow;
         }
     }
+
+    private void JumpBuffer()
+    {
+        if (grounded && jumpBufferTimer > 0) JumpCharacter();
+        if (jumpBufferTimer >= 0) jumpBufferTimer -= Time.deltaTime;
+    }
+
     public void OnSprintInput(InputAction.CallbackContext context)
     {
         isSprinting = true;
+    }
+
+    public void DashSettings()
+    {
+        desiredSpeed = stats.dashSpeed;
+        speedChangeFactor = stats.dashSpeedChangeFactor;
+        rb.linearDamping = 0f;
+
+        rb.useGravity = false;
     }
 
     private void StateHandler()
@@ -91,12 +108,8 @@ public class PlayerMovement : MonoBehaviour
         if (isDashing)
         {
             currentState = MovementState.Dashing;
-            desiredSpeed = stats.dashSpeed;
-            speedChangeFactor = stats.dashSpeedChangeFactor;
-            rb.linearDamping = 0f;
 
-            rb.useGravity = false;
-
+            DashSettings();
         }
         //Sprinting
         else if (grounded && isSprinting)
@@ -216,15 +229,16 @@ public class PlayerMovement : MonoBehaviour
         //Movement
         if (inputDir == Vector2.zero)
         {
-            //moveDir = Vector3.zero;
-            //if (OnSlope())
-            //{
-            //    rb.linearVelocity = new Vector3(0, 0, 0);
-            //} else
-            //{
-            //    rb.linearVelocity = new Vector3(0, rb.linearVelocity.y, 0);
-            //}
-            //return;
+            moveDir = Vector3.zero;
+            if (OnSlope())
+            {
+                rb.linearVelocity = new Vector3(0, 0, 0);
+            }
+            else
+            {
+                rb.linearVelocity = new Vector3(0, rb.linearVelocity.y, 0);
+            }
+            return;
         }
 
         moveDir = (camRight * inputDir.x) + (camForward * inputDir.y);

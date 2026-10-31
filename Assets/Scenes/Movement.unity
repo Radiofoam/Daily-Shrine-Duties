@@ -445,7 +445,7 @@ Transform:
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
   m_LocalRotation: {x: 0.31539348, y: -0.35969377, z: 0.13064022, w: 0.8683781}
-  m_LocalPosition: {x: 6.19, y: 7.12, z: -3.36}
+  m_LocalPosition: {x: 6.6, y: 6.88, z: -3.23}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1105,6 +1105,7 @@ MonoBehaviour:
   moveDir: {x: 0, y: 0, z: 0}
   isDashing: 0
   isSprinting: 0
+  jumpBufferTimer: 0
   keepMomentum: 0
   playerHeight: 2
   groundLayerMask:
@@ -1231,7 +1232,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a978a498447a2a148a8b69795a51c959, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  thrustLevel: 2
   thrustValue: 0
   thrustCDTimer: 0
   thrustDuration: 0

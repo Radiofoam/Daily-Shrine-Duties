@@ -10,9 +10,8 @@ public class MovementThrust : MonoBehaviour
     private PlayerMovement pm;
 
     [Header("Values")]
-    [SerializeField] private float thrustLevel;
-
     public float thrustValue;
+
     public float thrustCDTimer = 0;
     [Space]
     public float thrustDuration;
@@ -30,8 +29,6 @@ public class MovementThrust : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         pm = GetComponent<PlayerMovement>();
 
-        MaxThrustDuration = pm.stats.baseMaxThrustDuration * thrustLevel;
-
     }
 
     public void OnThrustInput(InputAction.CallbackContext context)
@@ -45,6 +42,8 @@ public class MovementThrust : MonoBehaviour
 
     private void FixedUpdate()
     {
+        MaxThrustDuration = pm.stats.baseMaxThrustDuration * pm.stats.thrustLevel;
+
         ThrustCharacter();
 
         if (thrustCDTimer > 0) thrustCDTimer -= Time.deltaTime;
@@ -52,11 +51,8 @@ public class MovementThrust : MonoBehaviour
         //Thrust Duration Regen
         if (thrustValue <= 0 && thrustDuration < MaxThrustDuration)
         {
-            if (thrustCDTimer <= 0)
-            {
+            if (thrustCDTimer <= 0) 
                 thrustDuration += Time.deltaTime * 2;
-
-            }
         }
     }
 

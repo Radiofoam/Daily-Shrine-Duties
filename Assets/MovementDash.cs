@@ -48,6 +48,7 @@ public class MovementDash : MonoBehaviour
 
         //Dash
         pm.isDashing = true;
+        pm.DashSettings();
         rb.linearVelocity = new Vector3 (rb.linearVelocity.x, 0, rb.linearVelocity.z);
         rb.AddForce(transform.forward * pm.stats.dashForce, ForceMode.Impulse);
 

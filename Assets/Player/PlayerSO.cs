@@ -6,8 +6,10 @@ public class PlayerSO : ScriptableObject
     [Header("Base")]
     public float walkSpeed;
     public float sprintSpeed;
-
+    [Space]
     public float jumpForce;
+    public float jumpBufferWindow;
+    [Space]
     public float rotationSpeed;
 
     [Header("Dash")]
@@ -20,6 +22,8 @@ public class PlayerSO : ScriptableObject
     public float dashSpeedChangeFactor;
 
     [Header("Thrust")]
+    public float thrustLevel;
+    [Space]
     public float thrustForce;
     public float baseMaxThrustDuration;
     public float thrustCooldown;

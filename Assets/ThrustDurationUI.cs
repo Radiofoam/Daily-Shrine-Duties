@@ -22,8 +22,6 @@ public class ThrustDurationUI : MonoBehaviour
 
     private void UpdateDurationBarLength(float MaxDuration)
     {
-        print("update bar");
-
         var leftRect = leftSlider.GetComponent(typeof(RectTransform)) as RectTransform;
         var rightRect = rightSlider.GetComponent(typeof(RectTransform)) as RectTransform;
 

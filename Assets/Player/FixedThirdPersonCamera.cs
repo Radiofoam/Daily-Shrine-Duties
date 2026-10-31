@@ -14,6 +14,6 @@ public class FixedThirdPersonCamera : MonoBehaviour
 
     private void Update()
     {
-        transform.position = camPosition + playerObject.transform.position;
+        transform.position = Vector3.Lerp(transform.position, camPosition + playerObject.transform.position, Time.deltaTime * 3f);
     }
 }
