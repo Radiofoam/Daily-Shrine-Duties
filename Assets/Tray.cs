@@ -1,16 +1,29 @@
+using Unity.VisualScripting.Antlr3.Runtime.Misc;
 using UnityEngine;
 
-public class Tray : MonoBehaviour
+public class Tray : MonoBehaviour, IGrabber
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private Transform slot;
+    public bool OnGrab(GameObject selectedObject)
     {
-        
-    }
+        //if (selectedObject.CompareTag("Amulet"))
+        //{
+        //    print("has amulet");
+        //    if (slot.childCount <= 0)
+        //    {
+        //        selectedObject.transform.SetParent(slot, false);
+        //        selectedObject.transform.localPosition = Vector3.zero;
+        //        return true;
+        //    }
+        //}
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        if (slot.childCount <= 0)
+        {
+            selectedObject.transform.SetParent(slot, false);
+            selectedObject.transform.localPosition = Vector3.zero;
+            return true;
+        }
+
+        return false;
     }
 }

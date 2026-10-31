@@ -4,17 +4,16 @@ public class FixedThirdPersonCamera : MonoBehaviour
 {
     [SerializeField] private GameObject playerObject;
     [Space]
-    [SerializeField] private Vector3 posOffset;
-    [SerializeField] private Vector3 rotation;
+    [SerializeField] private Vector3 camPosition;
+    [SerializeField] private Vector3 camRotation;
 
     void Start()
     {
-        transform.rotation = Quaternion.Euler(rotation);
+        camPosition = transform.position - playerObject.transform.position;
     }
 
-    void Update()
+    private void Update()
     {
-        transform.position = posOffset + playerObject.transform.position;
-
+        transform.position = camPosition + playerObject.transform.position;
     }
 }

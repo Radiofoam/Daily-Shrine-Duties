@@ -12,5 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 983e6666db5b7d64db8ea310bcc69f52, type: 3}
   m_Name: PlayerSO
   m_EditorClassIdentifier: 
-  moveSpeed: 10
+  walkSpeed: 7
+  sprintSpeed: 15
+  jumpForce: 12
   rotationSpeed: 10
+  dashForce: 10
+  dashDuration: 0.1
+  dashCD: 0.5
+  dashCost: 1
+  dashSpeed: 15
+  dashSpeedChangeFactor: 25
+  thrustForce: 25
+  baseMaxThrustDuration: 1
+  thrustCooldown: 0.5
+  groundDamp: 5
+  airDamp: 4
