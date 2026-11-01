@@ -23,7 +23,7 @@ MonoBehaviour:
   dashCost: 1
   dashSpeed: 10
   dashSpeedChangeFactor: 25
-  thrustLevel: 1
+  thrustLevel: 2
   thrustForce: 27
   baseMaxThrustDuration: 1
   thrustCooldown: 0.5

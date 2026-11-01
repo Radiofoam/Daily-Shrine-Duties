@@ -1,0 +1,16 @@
+using UnityEngine;
+
+public class BillboardUI : MonoBehaviour
+{
+    private Camera mainCamera;
+
+    private void Start()
+    {
+         mainCamera = Camera.main;
+    }
+
+    void Update()
+    {
+        transform.LookAt(transform.position + mainCamera.transform.rotation * Vector3.back, mainCamera.transform.rotation * Vector3.up);
+    }
+}

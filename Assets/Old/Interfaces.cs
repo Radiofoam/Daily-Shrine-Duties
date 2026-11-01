@@ -12,3 +12,5 @@ public interface IRightClick
 {
     bool OnRightClick();
 }
+
+
