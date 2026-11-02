@@ -2,18 +2,23 @@ using UnityEngine;
 
 public class PlayerInteractor : MonoBehaviour
 {
-    [SerializeField] private float radius = 2f;
+    [Header("References")]
     [SerializeField] private LayerMask interactableLayer;
+    [SerializeField] private InteractionPrompt prompt;
+
+    [Header("Others")]
+    [SerializeField] private float radius = 2f;
+
     private Collider[] buffer = new Collider[2];
-    private IInteractable focused;
+    private IInteractable focusTarget;
 
     private void Update()
     {
         IInteractable nearest = FindNearestInteractable();
         UpdateFocus(nearest);
-        if (focused != null && Input.GetKeyDown(KeyCode.E))
+        if (focusTarget != null && Input.GetKeyDown(KeyCode.E))
         {
-            if (focused.CanInteract()) focused.Interact();
+            if (focusTarget.CanInteract()) focusTarget.Interact();
         }
     }
     private IInteractable FindNearestInteractable()
@@ -21,18 +26,19 @@ public class PlayerInteractor : MonoBehaviour
         int count = Physics.OverlapSphereNonAlloc(transform.position, radius, buffer, interactableLayer, QueryTriggerInteraction.Collide);
         IInteractable nearest = null;
 
-        float bestDistancce = float.MaxValue;
+        float bestDistance = float.MaxValue;
         for (int i = 0; i < count; i++)
         {
             Collider other = buffer[i];
             if (other == null) continue;
+
             IInteractable interactable = other.GetComponent<IInteractable>();
             if (interactable == null) continue;
             if (!interactable.CanInteract()) continue;
             float distance = (other.transform.position - transform.position).sqrMagnitude;
-            if (distance < bestDistancce)
+            if (distance < bestDistance)
             {
-                bestDistancce = distance;
+                bestDistance = distance;
                 nearest = interactable;
             }
         }
@@ -41,9 +47,19 @@ public class PlayerInteractor : MonoBehaviour
 
     private void UpdateFocus(IInteractable nearest)
     {
-        if (ReferenceEquals(focused, nearest)) return;
-        focused?.OnUnfocus();
-        focused = nearest;
-        focused?.OnFocus();
+        if (ReferenceEquals(focusTarget, nearest)) return;
+        focusTarget?.OnLoseFocus();
+        focusTarget = nearest;
+        if (focusTarget != null)
+        {
+            focusTarget.OnFocus();
+            prompt.Show(focusTarget);
+        }
+        else
+        {
+            prompt.Hide();
+        }
+        focusTarget.OnFocus();
+
     }
 }

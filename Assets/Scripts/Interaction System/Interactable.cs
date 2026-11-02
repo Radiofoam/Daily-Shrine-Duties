@@ -18,11 +18,12 @@ public class Interactable : MonoBehaviour, IInteractable
 
     public void OnFocus()
     {
-        throw new System.NotImplementedException();
+        print("focus");
     }
 
-    public void OnUnfocus()
+    public void OnLoseFocus()
     {
-        throw new System.NotImplementedException();
+        print("unfocus");
+
     }
 }
