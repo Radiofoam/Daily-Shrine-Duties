@@ -4,8 +4,9 @@ public class FixedThirdPersonCamera : MonoBehaviour
 {
     [SerializeField] private GameObject playerObject;
     [Space]
-    [SerializeField] private Vector3 camPosition;
-    [SerializeField] private Vector3 camRotation;
+    [SerializeField] private float lerpSpeed;
+    private Vector3 camPosition;
+    private Vector3 camRotation;
 
     void Start()
     {
@@ -14,6 +15,6 @@ public class FixedThirdPersonCamera : MonoBehaviour
 
     private void Update()
     {
-        transform.position = Vector3.Lerp(transform.position, camPosition + playerObject.transform.position, Time.deltaTime * 3f);
+        transform.position = Vector3.Lerp(transform.position, camPosition + playerObject.transform.position, Time.deltaTime * lerpSpeed);
     }
 }

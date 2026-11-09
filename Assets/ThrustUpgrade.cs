@@ -7,5 +7,6 @@ public class ThrustUpgrade : MonoBehaviour
     public void UpgradeThrust()
     {
         stats.thrustLevel += 1;
+        Destroy(gameObject);
     }
 }

@@ -19,6 +19,7 @@ public class PlayerMovement : MonoBehaviour
 
     private Vector2 inputDir;
     public Vector3 moveDir;
+    public bool canMove = true;
     public bool isDashing = false;
     public bool isSprinting = false;
 
@@ -226,6 +227,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void MoveCharacter()
     {
+        if (!canMove) return;
         //Movement
         if (inputDir == Vector2.zero)
         {

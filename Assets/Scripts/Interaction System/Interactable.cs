@@ -4,7 +4,7 @@ using UnityEngine.Events;
 public class Interactable : MonoBehaviour, IInteractable
 {
     [SerializeField] private string displayName = "Interact";
-    public string DisplayName => DisplayName;
+    public string DisplayName => displayName;
 
     [SerializeField] private bool isEnabled = true;
     [SerializeField] private UnityEvent onInteract;
@@ -18,12 +18,11 @@ public class Interactable : MonoBehaviour, IInteractable
 
     public void OnFocus()
     {
-        print("focus");
+
     }
 
     public void OnLoseFocus()
     {
-        print("unfocus");
 
     }
 }

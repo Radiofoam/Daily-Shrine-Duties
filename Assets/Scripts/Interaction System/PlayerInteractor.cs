@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerInteractor : MonoBehaviour
 {
@@ -12,14 +13,24 @@ public class PlayerInteractor : MonoBehaviour
     private Collider[] buffer = new Collider[2];
     private IInteractable focusTarget;
 
+    public void OnInteractInput(InputAction.CallbackContext context)
+    {
+        if (context.performed) Interact();
+    }
+
+    private void Interact()
+    {
+        if (focusTarget != null && focusTarget.CanInteract())
+        {
+            focusTarget.Interact();
+        }
+    }
+
     private void Update()
     {
         IInteractable nearest = FindNearestInteractable();
         UpdateFocus(nearest);
-        if (focusTarget != null && Input.GetKeyDown(KeyCode.E))
-        {
-            if (focusTarget.CanInteract()) focusTarget.Interact();
-        }
+
     }
     private IInteractable FindNearestInteractable()
     {
@@ -50,16 +61,16 @@ public class PlayerInteractor : MonoBehaviour
         if (ReferenceEquals(focusTarget, nearest)) return;
         focusTarget?.OnLoseFocus();
         focusTarget = nearest;
+
         if (focusTarget != null)
         {
             focusTarget.OnFocus();
             prompt.Show(focusTarget);
+
         }
         else
         {
             prompt.Hide();
         }
-        focusTarget.OnFocus();
-
     }
 }

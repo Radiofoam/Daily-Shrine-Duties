@@ -1,39 +1,28 @@
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class InteractionPrompt : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private TMP_Text label;
-    private Transform target;
+    private TMP_Text label;
+    private Image icon;
+    [SerializeField] private Canvas interactCanvas;
 
     [Header("Others")]
-    [SerializeField] private string keyHint = "[E]";
-
     private Camera cam;
-    [SerializeField] private Vector3 worldOffset = new(0f, 1f, 0f);
-    private Canvas canvas;
-    private RectTransform canvasRect;
-    private RectTransform labelRect;
+    [SerializeField] private Vector3 posOffset = new(0f, 1f, 0f);
 
     private void Awake()
     {
         cam = Camera.main;
-        labelRect = label.GetComponent<RectTransform>();
-        canvas = label.GetComponentInParent<Canvas>();
-        canvasRect = canvas.GetComponent<RectTransform>();
+        label = GetComponentInChildren<TMP_Text>();
+        icon = GetComponentInChildren<Image>();
 
         Hide();
     }
-    private void LateUpdate()
-    {
-        if (target == null) return;
-        //if (!label.gameObject.activeSelf)
-        //{
-        //    label.gameObject.SetActive(true);
-        //}
-    }
+
     public void Show(IInteractable interactable)
     {
         if (interactable == null)
@@ -41,14 +30,21 @@ public class InteractionPrompt : MonoBehaviour
             Hide();
             return;
         }
-        target = interactable.transform;
-        label.text = $"{keyHint}{interactable.DisplayName}";
+
+        //Move Canvas inside Interactable
+        interactCanvas.transform.position = interactable.transform.position;
+        transform.localPosition = posOffset; //Prompt offset
+
+        //Set Label & Icon
+        label.text = interactable.DisplayName;
         label.gameObject.SetActive(true);
+
+        icon.gameObject.SetActive(true);
     }
 
     public void Hide()
     {
         label.gameObject.SetActive(false);
-        target = null;
+        icon.gameObject.SetActive(false);
     }
 }
