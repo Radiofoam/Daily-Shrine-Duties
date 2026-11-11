@@ -25,6 +25,9 @@ public class PlayerSO : ScriptableObject
     public float thrustLevel;
     [Space]
     public float thrustForce;
+    public float thrustBurnRate;
+    public float thrustRecoverRate;
+
     public float baseMaxThrustDuration;
     public float thrustCooldown;
 

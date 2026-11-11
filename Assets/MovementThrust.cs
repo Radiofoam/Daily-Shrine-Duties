@@ -46,13 +46,13 @@ public class MovementThrust : MonoBehaviour
 
         ThrustCharacter();
 
-        if (thrustCDTimer > 0) thrustCDTimer -= Time.deltaTime;
+        if (thrustCDTimer > 0) thrustCDTimer -= Time.deltaTime * pm.stats.thrustBurnRate;
 
         //Thrust Duration Regen
         if (thrustValue <= 0 && thrustDuration < MaxThrustDuration)
         {
             if (thrustCDTimer <= 0) 
-                thrustDuration += Time.deltaTime * 2;
+                thrustDuration += Time.deltaTime * pm.stats.thrustRecoverRate;
         }
     }
 

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   walkSpeed: 5
   sprintSpeed: 15
-  jumpForce: 10.04
+  jumpForce: 12
   jumpBufferWindow: 0.25
   rotationSpeed: 10
   dashForce: 10
@@ -23,8 +23,10 @@ MonoBehaviour:
   dashCost: 1
   dashSpeed: 10
   dashSpeedChangeFactor: 7.6
-  thrustLevel: 1
+  thrustLevel: 2
   thrustForce: 21
+  thrustBurnRate: 0
+  thrustRecoverRate: 0
   baseMaxThrustDuration: 1
   thrustCooldown: 0.5
   groundDamp: 5
