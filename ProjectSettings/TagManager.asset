@@ -7,6 +7,7 @@ TagManager:
   - Draggable
   - Amulet
   - Paper Bag
+  - Climbable
   layers:
   - Default
   - TransparentFX

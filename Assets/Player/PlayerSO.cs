@@ -31,6 +31,9 @@ public class PlayerSO : ScriptableObject
     public float baseMaxThrustDuration;
     public float thrustCooldown;
 
+    [Header("Thrust")]
+    public float climbSpeed;
+
     [Header("Gravity")]
     public float groundDamp;
     public float airDamp;

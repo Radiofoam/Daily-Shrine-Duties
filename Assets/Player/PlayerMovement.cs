@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.ComponentModel;
 using Unity.VisualScripting;
@@ -12,6 +13,7 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody rb;
     public PlayerSO stats;
     private Vector3 camForward, camRight;
+    private PlayerInput pi;
 
     [Header("Values")]
     public MovementState currentState;
@@ -19,9 +21,11 @@ public class PlayerMovement : MonoBehaviour
 
     private Vector2 inputDir;
     public Vector3 moveDir;
+    [Space]
     public bool canMove = true;
     public bool isDashing = false;
     public bool isSprinting = false;
+    public bool isClimbing = false;
 
     [Header("Jump Buffer")]
     [SerializeField] private float jumpBufferTimer;
@@ -48,12 +52,14 @@ public class PlayerMovement : MonoBehaviour
         Sprinting,
         Dashing,
         Air,
-        Idle
+        Idle,
+        Climbing
     }
 
     private void Start()
     {
         rb = GetComponent<Rigidbody>();
+        pi = GetComponent<PlayerInput>();
     }
     private void FixedUpdate()
     {
@@ -78,7 +84,7 @@ public class PlayerMovement : MonoBehaviour
     {
         if (context.performed)
         {
-            if (grounded) JumpCharacter();
+            if (grounded || isClimbing) JumpCharacter();
             else jumpBufferTimer = stats.jumpBufferWindow;
         }
     }
@@ -112,6 +118,11 @@ public class PlayerMovement : MonoBehaviour
 
             DashSettings();
         }
+        else if (isClimbing)
+        {
+            currentState = MovementState.Climbing;
+            desiredSpeed = stats.walkSpeed / 2;
+        }
         //Sprinting
         else if (grounded && isSprinting)
         {
@@ -120,7 +131,6 @@ public class PlayerMovement : MonoBehaviour
             rb.linearDamping = stats.groundDamp;
 
             rb.useGravity = true;
-
         }
         //Walking
         else if (grounded)
@@ -130,7 +140,6 @@ public class PlayerMovement : MonoBehaviour
             rb.linearDamping = stats.groundDamp;
 
             rb.useGravity = true;
-
         }
         //Air
         else
@@ -141,7 +150,6 @@ public class PlayerMovement : MonoBehaviour
             desiredSpeed = isSprinting ? stats.sprintSpeed : stats.walkSpeed;
 
             rb.useGravity = true;
-
         }
 
         bool changedDesiredSpeed = desiredSpeed !!= lastDesiredSpeed;
@@ -201,16 +209,6 @@ public class PlayerMovement : MonoBehaviour
     {
         grounded = Physics.Raycast(transform.position, Vector3.down, playerHeight / 2f + 0.3f, groundLayerMask);
     }
-    private void HandleDrag()
-    {
-        if (currentState == MovementState.Walking || currentState == MovementState.Air)
-        {
-            rb.linearDamping = stats.groundDamp;
-        } else
-        {
-            rb.linearDamping = 0f;
-        }
-    }
     private bool OnSlope()
     {
         if (Physics.Raycast(transform.position, Vector3.down, out slopeHit, playerHeight / 2f + 0.3f))
@@ -240,6 +238,11 @@ public class PlayerMovement : MonoBehaviour
             {
                 rb.linearVelocity = new Vector3(0, rb.linearVelocity.y, 0);
             }
+            return;
+        }
+
+        if (isClimbing)
+        {
             return;
         }
 

@@ -17,7 +17,7 @@ MonoBehaviour:
   jumpForce: 12
   jumpBufferWindow: 0.25
   rotationSpeed: 10
-  dashForce: 10
+  dashForce: 7
   dashDuration: 0.1
   dashCD: 0.25
   dashCost: 1
@@ -25,9 +25,10 @@ MonoBehaviour:
   dashSpeedChangeFactor: 7.6
   thrustLevel: 2
   thrustForce: 21
-  thrustBurnRate: 0
-  thrustRecoverRate: 0
+  thrustBurnRate: 1
+  thrustRecoverRate: 2
   baseMaxThrustDuration: 1
   thrustCooldown: 0.5
+  climbSpeed: 5
   groundDamp: 5
   airDamp: 0
